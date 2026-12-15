@@ -1,75 +1,71 @@
 # TokenGauge
 
-TokenGauge is a single-purpose, cross-IDE extension for VS Code, Antigravity, Cursor, Windsurf, and VSCodium. It displays remaining AI token and credit quotas, per-model limits, and exact reset countdowns in one read-only status bar item, hover tooltip, and popover card.
+[![CI](https://github.com/parnilV06/TokenGauge/actions/workflows/ci.yml/badge.svg)](https://github.com/parnilV06/TokenGauge/actions/workflows/ci.yml)
+[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/ParnilVyawahare.tokengauge)](https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge)
+[![Open VSX](https://img.shields.io/open-vsx/v/ParnilVyawahare/tokengauge)](https://open-vsx.org/extension/ParnilVyawahare/tokengauge)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Supported tools (v1.0 scope)
+**See your AI coding quotas and reset times at a glance.** TokenGauge brings usage from five coding assistants into one live status bar and dashboard for VS Code and compatible editors.
 
-| Tool | What TokenGauge shows |
-| :--- | :--- |
-| **Antigravity** | Per-model remaining percentages (Gemini, Claude, GPT), Prompt/Flow credits, and reset countdowns from the local language server. |
-| **GitHub Copilot** | Monthly premium request remaining percentage, used/limit counts, chat and completion quotas, and the monthly reset date. |
-| **Claude Code** | 5-hour session remaining percentage, weekly cap, per-model weekly buckets, and reset countdowns. Falls back to local `~/.claude` session logs when offline or rate-limited. |
-| **OpenAI Codex** | 5-hour rolling window and 7-day weekly window remaining percentages with reset countdowns. Falls back to local session rate-limit snapshots and token usage. |
-| **Roo Code / Cline** | OpenRouter credit percentage, USD balance, and daily/weekly spend when an OpenRouter key is set. Without a key, shows today's local token and cost totals from Roo/Cline task storage. |
+## Supported providers
 
-TokenGauge supports only these five providers in v1.0. It does not automate IDE interfaces, modify caches or history files, route API traffic, or collect usage history.
+| Provider | Where TokenGauge reads usage |
+| --- | --- |
+| **Antigravity** | Calls the local daemon RPC discovered from `hub_*.json` files to show model quotas, credits, and resets. |
+| **GitHub Copilot** | Uses VS Code's GitHub authentication session. Select **Connect GitHub** once to sign in and view Copilot quota. |
+| **OpenAI Codex** | Reads remote usage and, when needed, local session data from `~/.codex/sessions`. |
+| **Roo Code / Cline** | Shows OpenRouter usage with an API key, or reads local task logs for token and cost totals. |
+| **Claude Code** | Reads local credentials and CLI session data; fetches quota usage directly from Anthropic when available. |
 
 ## Features
 
-- **Status bar pill** on the right side of the status bar. Click it to open the popover. Default mode shows active providers, for example `AG 84% · Copilot 92% · Claude 61%`. Compact mode shows only the lowest provider and its reset countdown.
-- **Threshold colors**: amber warning background at or below the warning threshold (default 20%), red error background at or below the critical threshold (default 5%).
-- **Hover tooltip** with plan labels, 10-block progress bars, remaining percentages, reset countdowns, and freshness.
-- **Popover card** with stacked provider cards, 5px progress bars, `(used / limit)` counts, live 1-second reset countdowns, per-card error/stale banners, and a collapsed inactive-tools footer.
-- **Zero-config detection** of installed and signed-in tools. Unconfigured tools stay hidden from the status bar.
-- **Fault isolation**: each adapter runs separately with a 5-second limit. A broken provider shows a card message while the others keep working.
-
-## Privacy and local-first guarantee
-
-- **Read-only**: TokenGauge only reads existing local credentials, processes, and session files. It never writes to `~/.claude`, `~/.codex`, Antigravity files, or other extensions' storage.
-- **No TokenGauge servers or telemetry**: there is no backend, analytics, or crash reporting. Network requests go only to `127.0.0.1` (Antigravity local language server) and official provider quota endpoints: `api.github.com`, `api.anthropic.com`, `chatgpt.com`, and `openrouter.ai`.
-- **Secure key storage**: the optional OpenRouter API key is stored only in the OS-backed VS Code `SecretStorage`, never in `settings.json`.
-- **TLS verification** stays enabled for external endpoints. Self-signed certificates are accepted only for Antigravity's local `127.0.0.1` language server.
-- **Log redaction**: diagnostic output strips bearer tokens, CSRF tokens, and API keys.
-- **Strict webview isolation**: every popover uses a fresh nonce CSP (`default-src 'none'`), no external assets, and renders provider data with `textContent` instead of raw HTML.
-- **Focus-aware polling**: background polls run only while the IDE window is focused. Remote APIs use a 180-second cache and exponential backoff on errors or HTTP 429.
-
-## Commands
-
-| Command | Title | Default keybinding |
-| :--- | :--- | :--- |
-| `tokengauge.openPopover` | TokenGauge: Show Quota Breakdown | `Ctrl+Shift+G` (`Cmd+Shift+G` on macOS) |
-| `tokengauge.refresh` | TokenGauge: Refresh Now | — |
-| `tokengauge.setOpenRouterKey` | TokenGauge: Set OpenRouter API Key | — |
-
-## Configuration
-
-| Setting | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `tokengauge.enabledProviders` | `string[]` | All 5 providers | Enable or disable specific providers. |
-| `tokengauge.pollIntervalSeconds` | `number` (min `15`) | `60` | Local polling interval in seconds. |
-| `tokengauge.compactStatusBar` | `boolean` | `false` | Show only the lowest provider and countdown in the status bar. |
-| `tokengauge.warningThreshold` | `number` | `20` | Percentage trigger for the amber warning color. |
-| `tokengauge.criticalThreshold` | `number` | `5` | Percentage trigger for the red error color. |
+- **Live status bar gauge** with a compact readout such as `AG 90% · Copilot 100% · Codex 100%`.
+- **Unified dashboard** with provider details, usage bars, freshness, and live reset countdowns. Open it with `Ctrl+Shift+G` (`Cmd+Shift+G` on macOS).
+- **One-click GitHub connection** for Copilot through VS Code's built-in authentication.
+- **Local-first and no telemetry:** no TokenGauge backend, analytics, or usage logs. Provider credentials are accessed through VS Code authentication or read-only local files; the optional OpenRouter key is stored in VS Code `SecretStorage`. Quota requests go directly to provider endpoints.
+- **Read-only provider access:** TokenGauge does not modify provider credential files, session history, or caches.
 
 ## Install
 
-From a local package:
+- **VS Code:** [Install from the Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge).
+- **OpenVSX:** [Install from Open VSX](https://open-vsx.org/extension/ParnilVyawahare/tokengauge). OpenVSX is also used by editors such as Antigravity, Cursor, and Windsurf; find TokenGauge in each editor's extension view.
+- **From a VSIX:** download the `.vsix` from a [GitHub Release](https://github.com/parnilV06/TokenGauge/releases), then run:
 
-```sh
-code --install-extension tokengauge-0.1.0.vsix
-antigravity --install-extension tokengauge-0.1.0.vsix
-```
+  ```sh
+  code --install-extension tokengauge-1.0.0.vsix
+  ```
+
+  In Antigravity, Cursor, or Windsurf, use the editor's **Install from VSIX** command if available.
+
+## Commands and shortcuts
+
+| Command | Action | Shortcut |
+| --- | --- | --- |
+| `tokengauge.openPopover` | Show Quota Breakdown | `Ctrl+Shift+G` / `Cmd+Shift+G` |
+| `tokengauge.refresh` | Refresh Now | — |
+| `tokengauge.connectGitHub` | Connect GitHub Copilot | — |
+| `tokengauge.setOpenRouterKey` | Set OpenRouter API Key | — |
+
+## Settings
+
+| Setting | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tokengauge.enabledProviders` | `string[]` | All providers | Enable or disable individual providers. |
+| `tokengauge.pollIntervalSeconds` | `number` (minimum `15`) | `60` | Local polling interval in seconds. |
+| `tokengauge.compactStatusBar` | `boolean` | `false` | Show only the provider with the lowest remaining quota. |
+| `tokengauge.warningThreshold` | `number` | `20` | Remaining percentage at which the warning color appears. |
+| `tokengauge.criticalThreshold` | `number` | `5` | Remaining percentage at which the critical color appears. |
 
 ## Development
 
 ```sh
-npm install
+npm ci
 npm run typecheck
 npm test
-npm run build
 npm run build:prod
+npm run package
 ```
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).

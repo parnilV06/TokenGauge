@@ -2,21 +2,33 @@
   "name": "tokengauge",
   "displayName": "TokenGauge",
   "description": "Read-only quota and reset gauge for AI coding tools.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "ParnilVyawahare",
   "license": "MIT",
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tokengauge/tokengauge.git"
+    "url": "https://github.com/parnilV06/TokenGauge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parnilV06/TokenGauge/issues"
+  },
+  "homepage": "https://github.com/parnilV06/TokenGauge#readme",
+  "galleryBanner": {
+    "color": "#0d1117",
+    "theme": "dark"
   },
   "keywords": [
+    "ai",
     "quota",
-    "token",
+    "rate-limit",
+    "tokens",
     "antigravity",
     "copilot",
-    "claude-code",
     "codex",
+    "claude-code",
+    "roo-code",
+    "cline",
     "openrouter",
     "openvsx"
   ],
@@ -24,7 +36,8 @@
     "vscode": "^1.85.0"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Visualization"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
@@ -109,12 +122,13 @@
     "build:prod": "node esbuild.mjs --production",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
-    "test": "node test/run-tests.mjs"
+    "test": "node test/run-tests.mjs",
+    "package": "vsce package --no-dependencies"
   },
-  "dependencies": {},
   "devDependencies": {
     "@types/node": "^18.19.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
     "esbuild": "^0.24.0",
     "typescript": "^5.6.0"
   }

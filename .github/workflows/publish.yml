@@ -1,0 +1,80 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      skip_openvsx:
+        description: Skip Open VSX publishing for the initial manual registry upload
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build:prod
+
+      - name: Validate release tag
+        if: github.event_name == 'push'
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          test "$RELEASE_TAG" = "v$VERSION"
+
+      - name: Package extension
+        id: package
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          VSIX="tokengauge-${VERSION}.vsix"
+          npx --yes @vscode/vsce package --no-dependencies --out "$VSIX"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "vsix=$VSIX" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.package.outputs.version }}
+          VSIX: ${{ steps.package.outputs.vsix }}
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          TAG="${RELEASE_TAG:-v$VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$VSIX" --clobber
+          else
+            gh release create "$TAG" "$VSIX" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          fi
+
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce publish --oidc --packagePath "${{ steps.package.outputs.vsix }}"
+
+      - name: Publish to Open VSX
+        if: github.event_name != 'workflow_dispatch' || inputs.skip_openvsx != true
+        run: npx --yes ovsx publish --trusted-publishing --no-dependencies "${{ steps.package.outputs.vsix }}"
