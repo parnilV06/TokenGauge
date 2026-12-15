@@ -1,6 +1,6 @@
 {
   "name": "tokengauge",
-  "displayName": "TokenGauge",
+  "displayName": "TokenGauge - AI Quota & Token Monitor",
   "description": "Read-only quota and reset gauge for AI coding tools.",
   "version": "1.0.0",
   "publisher": "ParnilVyawahare",
