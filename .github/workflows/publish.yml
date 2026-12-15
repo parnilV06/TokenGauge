@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -73,7 +73,9 @@ jobs:
           fi
 
       - name: Publish to VS Code Marketplace
-        run: npx --yes @vscode/vsce publish --oidc --packagePath "${{ steps.package.outputs.vsix }}"
+        env:
+          VERSION: ${{ steps.package.outputs.version }}
+        run: npx --yes @vscode/vsce publish --azure-credential --packagePath "tokengauge-${{ env.VERSION }}.vsix"
 
       - name: Publish to Open VSX
         if: github.event_name != 'workflow_dispatch' || inputs.skip_openvsx != true
