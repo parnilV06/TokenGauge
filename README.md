@@ -1,8 +1,8 @@
 # TokenGauge
 
-[![CI](https://github.com/parnilV06/TokenGauge/actions/workflows/ci.yml/badge.svg)](https://github.com/parnilV06/TokenGauge/actions/workflows/ci.yml)
-[![VS Code Marketplace](https://img.shields.io/visual-studio-marketplace/v/ParnilVyawahare.tokengauge)](https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge)
-[![Open VSX](https://img.shields.io/open-vsx/v/ParnilVyawahare/tokengauge)](https://open-vsx.org/extension/ParnilVyawahare/tokengauge)
+[![CI / Publish](https://github.com/parnilV06/TokenGauge/actions/workflows/publish.yml/badge.svg)](https://github.com/parnilV06/TokenGauge/actions/workflows/publish.yml)
+[![VS Code Marketplace](https://img.shields.io/vsmarketplace/v/ParnilVyawahare.tokengauge.svg?label=VS%20Code%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge)
+[![Open VSX](https://img.shields.io/open-vsx/v/ParnilVyawahare/tokengauge.svg?label=Open%20VSX)](https://open-vsx.org/extension/ParnilVyawahare/tokengauge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **See your AI coding quotas and reset times at a glance.** TokenGauge brings usage from five coding assistants into one live status bar and dashboard for VS Code and compatible editors.
@@ -69,3 +69,10 @@ npm run package
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+##
+Release
+
+OpenVSX : [https://open-vsx.org/extension/ParnilVyawahare/tokengauge] (https://open-vsx.org/extension/ParnilVyawahare/tokengauge)
+
+VS Code Marketplace : [https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge] (https://marketplace.visualstudio.com/items?itemName=ParnilVyawahare.tokengauge)
