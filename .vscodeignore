@@ -1,0 +1,13 @@
+.gitignore
+.vscodeignore
+.freebuff/**
+docs/**
+src/**
+test/**
+scripts/**
+tsconfig.json
+esbuild.mjs
+node_modules/**
+package-lock.json
+**/*.map
+**/*.ts

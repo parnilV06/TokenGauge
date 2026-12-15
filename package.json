@@ -1,0 +1,121 @@
+{
+  "name": "tokengauge",
+  "displayName": "TokenGauge",
+  "description": "Read-only quota and reset gauge for AI coding tools.",
+  "version": "0.1.0",
+  "publisher": "ParnilVyawahare",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tokengauge/tokengauge.git"
+  },
+  "keywords": [
+    "quota",
+    "token",
+    "antigravity",
+    "copilot",
+    "claude-code",
+    "codex",
+    "openrouter",
+    "openvsx"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokengauge.openPopover",
+        "title": "TokenGauge: Show Quota Breakdown"
+      },
+      {
+        "command": "tokengauge.refresh",
+        "title": "TokenGauge: Refresh Now"
+      },
+      {
+        "command": "tokengauge.setOpenRouterKey",
+        "title": "TokenGauge: Set OpenRouter API Key"
+      },
+      {
+        "command": "tokengauge.connectGitHub",
+        "title": "TokenGauge: Connect GitHub Copilot"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "tokengauge.openPopover",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g"
+      }
+    ],
+    "configuration": {
+      "title": "TokenGauge",
+      "properties": {
+        "tokengauge.enabledProviders": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "antigravity",
+              "copilot",
+              "claude-code",
+              "codex",
+              "roo-code"
+            ]
+          },
+          "default": [
+            "antigravity",
+            "copilot",
+            "claude-code",
+            "codex",
+            "roo-code"
+          ],
+          "description": "Enable or disable specific providers."
+        },
+        "tokengauge.pollIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 15,
+          "description": "Local polling interval in seconds."
+        },
+        "tokengauge.compactStatusBar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show only the tool with the lowest remaining quota in the status bar."
+        },
+        "tokengauge.warningThreshold": {
+          "type": "number",
+          "default": 20,
+          "description": "Percentage trigger for the amber warning color."
+        },
+        "tokengauge.criticalThreshold": {
+          "type": "number",
+          "default": 5,
+          "description": "Percentage trigger for the red error color."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "build:prod": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/run-tests.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}
