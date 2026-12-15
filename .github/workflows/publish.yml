@@ -75,7 +75,7 @@ jobs:
       - name: Publish to VS Code Marketplace
         env:
           VERSION: ${{ steps.package.outputs.version }}
-        run: npx --yes @vscode/vsce publish --azure-credential --packagePath "tokengauge-${{ env.VERSION }}.vsix"
+        run: npx --yes @vscode/vsce@latest publish --github-oidc --packagePath "tokengauge-${{ env.VERSION }}.vsix"
 
       - name: Publish to Open VSX
         if: github.event_name != 'workflow_dispatch' || inputs.skip_openvsx != true
